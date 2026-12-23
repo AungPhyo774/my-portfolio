@@ -222,3 +222,40 @@
   font-size: 14px;
 }
 
+
+
+
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tech-tag {
+  background: #312e81;
+  color: #c4b5fd;
+  border: 1px solid #4c1d95;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.project-status {
+  font-size: 14px;
+  color: #a78bfa;
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
