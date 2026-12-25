@@ -285,3 +285,63 @@
   color: #c4b5fd;
   background: #4c1d95;
 }
+
+
+
+/* Contact Section Styles */
+
+.contact-section {
+  padding: 80px 20px;
+  text-align: center;
+  background: #0f172a;
+}
+
+.contact-section h2 {
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.contact-section p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.contact-section form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-section input,
+.contact-section textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: white;
+  font-size: 15px;
+}
+
+.contact-section textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-section button {
+  padding: 14px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.contact-section button:hover {
+  background: #6d28d9;
+}
