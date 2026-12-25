@@ -1,8 +1,14 @@
 
 function ProjectCard({ name, description, technology, status, github }) {
+  const statusClass =
+    status === "Completed"
+      ? "completed"
+      : status === "In Progress"
+      ? "in-progress"
+      : "team-project";
+
   return (
     <div className="project-card">
-
       <h3>{name}</h3>
 
       <p>{description}</p>
@@ -15,14 +21,15 @@ function ProjectCard({ name, description, technology, status, github }) {
         ))}
       </div>
 
-      <p className="project-status">
-        Status: {status}
-      </p>
+      <span className={`status-badge ${statusClass}`}>
+        {status}
+      </span>
 
-      <a href={github} target="_blank" rel="noreferrer">
-        View GitHub Profile
-      </a>
-
+      {github && (
+        <a href={github} target="_blank" rel="noreferrer">
+          View GitHub Profile
+        </a>
+      )}
     </div>
   );
 }

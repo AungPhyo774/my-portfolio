@@ -26,20 +26,22 @@ function App() {
       <section id="projects">
         <h2>My Projects</h2>
 
-        <div className="projects-grid">
-
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              name={project.name}
-              description={project.description}
-              technology={project.technology}
-              status={project.status}
-              github={project.github}
-            />
-          ))}
-
-        </div>
+        {projects.length > 0 ? (
+  <div className="projects-grid">
+    {projects.map((project) => (
+      <ProjectCard
+        key={project.id}
+        name={project.name}
+        description={project.description}
+        technology={project.technology}
+        status={project.status}
+        github={project.github}
+      />
+    ))}
+  </div>
+) : (
+  <p>No projects available yet.</p>
+)}
       </section>
 
       <Footer />

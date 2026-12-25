@@ -259,3 +259,29 @@
   }
 }
 
+
+
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.completed {
+  color: #86efac;
+  background: #14532d;
+}
+
+.in-progress {
+  color: #fde68a;
+  background: #713f12;
+}
+
+.team-project {
+  color: #c4b5fd;
+  background: #4c1d95;
+}
