@@ -29,6 +29,9 @@ function Navbar() {
           About
         </a>
 
+        <a href="#skills" onClick={() => setIsOpen(false)}>Skills
+        </a>
+
         <a href="#projects" onClick={() => setIsOpen(false)}>
           Projects
         </a>
