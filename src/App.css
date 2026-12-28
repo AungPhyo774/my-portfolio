@@ -345,3 +345,39 @@
 .contact-section button:hover {
   background: #6d28d9;
 }
+
+
+/* About Section Styles */
+
+
+.about-section {
+  padding: 100px 10%;
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #60a5fa;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #cbd5e1;
+}
+
+.about-content .btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+}
+

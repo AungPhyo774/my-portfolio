@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 
 import projects from './data/projects';
 import Contact from './components/Contact';
+import About from './components/About';
 
 import './App.css';
 
@@ -23,6 +24,8 @@ function App() {
       <div id="home">
         <Hero />
       </div>
+      
+      <About />
 
       <section id="projects">
         <h2>My Projects</h2>
