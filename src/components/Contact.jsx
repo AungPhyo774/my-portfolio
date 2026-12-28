@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -9,28 +10,58 @@ function Contact() {
     message: ''
   });
 
+  const [status, setStatus] = useState('');
+
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setFormData({
-      ...formData,
+    setFormData((previousData) => ({
+      ...previousData,
       [name]: value
-    });
+    }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    console.log('Contact Form Data:', formData);
+    setStatus('sending');
 
-    alert('Your message has been submitted!');
+    console.log('EmailJS configuration:', {
+    serviceID: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+    templateID: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+    publicKeyExists: Boolean(
+    import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+  )
+});
 
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    });
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          reply_to: formData.email,
+          subject: formData.subject,
+          message: formData.message
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        }
+      );
+
+      setStatus('success');
+
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+
+    } catch (error) {
+      console.error('Email error:', error);
+      setStatus('error');
+    }
   }
 
   return (
@@ -43,7 +74,6 @@ function Contact() {
       </p>
 
       <form onSubmit={handleSubmit}>
-
         <input
           type="text"
           name="name"
@@ -79,10 +109,22 @@ function Contact() {
           required
         />
 
-        <button type="submit">
-          Send Message
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+        >
+          {status === 'sending'
+            ? 'Sending...'
+            : 'Send Message'}
         </button>
 
+        {status === 'success' && (
+          <p>Message sent successfully!</p>
+        )}
+
+        {status === 'error' && (
+          <p>Failed to send message. Please try again.</p>
+        )}
       </form>
     </section>
   );
