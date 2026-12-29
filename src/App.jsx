@@ -43,6 +43,7 @@ function App() {
                   technology={project.technology}
                   status={project.status}
                   github={project.github}
+                  image={project.image}
                 />
               ))}
           </div>

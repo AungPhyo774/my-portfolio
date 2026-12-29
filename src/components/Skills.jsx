@@ -1,27 +1,42 @@
 
+import {
+  Code2,
+  Server,
+  Smartphone,
+  Database,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
+
 const skillGroups = [
   {
     title: "Frontend Development",
+    icon: Code2,
     skills: ["HTML", "CSS", "JavaScript", "React"]
   },
   {
     title: "Backend Development",
+    icon: Server,
     skills: ["PHP", "Node.js"]
   },
   {
     title: "Mobile Development",
+    icon: Smartphone,
     skills: ["Flutter", "Dart"]
   },
   {
     title: "Database",
+    icon: Database,
     skills: ["MySQL", "PostgreSQL", "Supabase"]
   },
   {
     title: "Cybersecurity",
-    skills: ["Linux", "Networking", "CompTIA Security+"]
+    icon: ShieldCheck,
+    skills: ["Linux", "Networking", "CompTIA Security+ (Learning)"]
   },
   {
     title: "Tools",
+    icon: Wrench,
     skills: ["Git", "GitHub", "VS Code"]
   }
 ];
@@ -29,23 +44,44 @@ const skillGroups = [
 function Skills() {
   return (
     <section id="skills" className="skills-section">
-      <h2>My Skills</h2>
+
+      <div className="skills-heading">
+       
+        <h2>My Skills</h2>
+        <p>
+          Technologies and tools I use to build
+          applications and explore cybersecurity.
+        </p>
+      </div>
 
       <div className="skills-grid">
-        {skillGroups.map((group) => (
-          <div className="skill-card" key={group.title}>
-            <h3>{group.title}</h3>
+        {skillGroups.map((group, index) => {
+          const Icon = group.icon;
 
-            <div className="skill-list">
-              {group.skills.map((skill) => (
-                <span className="skill-tag" key={skill}>
-                  {skill}
-                </span>
-              ))}
+          return (
+            <div
+              className="skill-card"
+              key={group.title}
+              style={{ animationDelay: `${index * 0.15}s` }}
+            >
+              <div className="skill-icon">
+                <Icon size={30} strokeWidth={1.8} />
+              </div>
+
+              <h3>{group.title}</h3>
+
+              <div className="skill-list">
+                {group.skills.map((skill) => (
+                  <span className="skill-tag" key={skill}>
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
+
     </section>
   );
 }

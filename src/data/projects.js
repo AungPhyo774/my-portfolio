@@ -4,55 +4,41 @@ const projects = [
     id: 1,
     name: "Campus Hub",
     description:
-      "University Document Management System",
-
+      "A University Document Management System for sharing and managing academic documents.",
     technology: ["PHP", "MySQL", "JavaScript"],
-
     status: "Completed",
-
-    github: "https://github.com/AungPhyo774"
+    image: "/projects/campus-hub.jpg",
+    github: ""
   },
-
   {
     id: 2,
     name: "Farm2Mart",
-
     description:
-      "Farmer to Market Mobile Application",
-
+      "A mobile marketplace application connecting farmers and buyers.",
     technology: ["Flutter", "Dart", "Supabase"],
-
     status: "In Progress",
-
-    github: "https://github.com/AungPhyo774"
+    image: "/projects/farm2mart.jpg",
+    github: ""
   },
-
   {
     id: 3,
     name: "Sale Management System",
-
     description:
-      "A sales management system developed with team members.",
-
+      "A sales management system developed collaboratively with team members.",
     technology: ["PHP", "MySQL"],
-
     status: "Completed",
-
-    github: "https://github.com/AungPhyo774"
+    image: "/projects/sale-management.jpg",
+    github: ""
   },
-
   {
     id: 4,
     name: "Electricity Billing System",
-
     description:
-      "An electricity billing system developed with team members.",
-
+      "An electricity billing system developed collaboratively with team members.",
     technology: ["PHP", "MySQL"],
-
     status: "Completed",
-
-    github: "https://github.com/AungPhyo774"
+    image: "/projects/electricity-billing.jpg",
+    github: ""
   }
 ];
 

@@ -666,13 +666,6 @@ html {
   animation: fadeUp 1.2s ease forwards;
 }
 
-.section-subtitle {
-  color: #818cf8;
-  letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
 .about-content h2 {
   font-size: 2.8rem;
   color: #ffffff;
@@ -769,4 +762,373 @@ html {
     font-size: 2.2rem;
   }
 
+}
+
+
+/* Update Skills Section Styles */
+
+/* =========================
+   SKILLS SECTION
+========================= */
+
+.skills-section {
+  padding: 100px 10%;
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+.skills-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.skills-heading h2 {
+  font-size: 2.7rem;
+  color: #ffffff;
+  margin: 12px 0;
+}
+
+.skills-heading > p:last-child {
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+.skills-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.skill-card {
+  padding: 30px 25px;
+  background: linear-gradient(145deg, #17223b, #111827);
+  border: 1px solid #293650;
+  border-radius: 16px;
+
+  opacity: 0;
+  animation: skillFadeUp 0.7s ease forwards;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px);
+  border-color: #818cf8;
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.18);
+}
+
+.skill-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.15);
+  border-radius: 14px;
+  margin-bottom: 22px;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: rotate(-8deg) scale(1.1);
+  background: rgba(99, 102, 241, 0.3);
+}
+
+.skill-card h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  padding: 8px 12px;
+  color: #c4b5fd;
+  background: #252b50;
+  border: 1px solid #373b70;
+  border-radius: 7px;
+  font-size: 13px;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.skill-tag:hover {
+  background: #4338ca;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+@keyframes skillFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .skills-section {
+    padding: 80px 6%;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-heading h2 {
+    font-size: 2.2rem;
+  }
+}
+
+
+
+/* =========================
+ Update  PROJECTS SECTION
+========================= */
+
+#projects {
+  padding: 100px 10%;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#projects > h2 {
+  text-align: center;
+  font-size: 2.7rem;
+  color: #ffffff;
+  margin-bottom: 50px;
+}
+
+.projects-grid {
+  max-width: 1200px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+  background: #111c32;
+  border: 1px solid #293650;
+  border-radius: 16px;
+  overflow: hidden;
+
+  opacity: 0;
+  animation: projectFadeUp 0.8s ease forwards;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: #818cf8;
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.2);
+}
+
+/* PROJECT IMAGE */
+
+.project-image-wrapper {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.08);
+}
+
+.project-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+}
+
+.project-image-overlay span {
+  color: white;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.project-card:hover .project-image-overlay {
+  opacity: 1;
+}
+
+/* PROJECT INFORMATION */
+
+.project-info {
+  padding: 25px;
+}
+
+.project-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.project-title-row h3 {
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.project-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.project-status.completed {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.project-status.in-progress {
+  color: #fcd34d;
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.project-description {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* TECHNOLOGY TAGS */
+
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.project-tech {
+  padding: 7px 11px;
+  color: #c4b5fd;
+  background: #252b50;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* GITHUB LINK */
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #93c5fd;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.project-link:hover {
+  color: #c4b5fd;
+  gap: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes projectFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  #projects {
+    padding: 80px 6%;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 480px) {
+  #projects > h2 {
+    font-size: 2.2rem;
+  }
+
+  .project-image-wrapper {
+    height: 190px;
+  }
+
+  .project-info {
+    padding: 20px;
+  }
+
+  .project-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

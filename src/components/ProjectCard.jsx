@@ -1,36 +1,75 @@
 
-function ProjectCard({ name, description, technology, status, github }) {
-  const statusClass =
-    status === "Completed"
-      ? "completed"
-      : status === "In Progress"
-      ? "in-progress"
-      : "team-project";
+import { ExternalLink, Code } from 'lucide-react';
 
+
+function ProjectCard({
+  name,
+  description,
+  technology,
+  status,
+  github,
+  image
+}) {
   return (
-    <div className="project-card">
-      <h3>{name}</h3>
+    <article className="project-card">
 
-      <p>{description}</p>
+      <div className="project-image-wrapper">
+        <img
+          src={image}
+          alt={`${name} project screenshot`}
+          className="project-image"
+          loading="lazy"
+        />
 
-      <div className="tech-list">
-        {technology.map((tech) => (
-          <span className="tech-tag" key={tech}>
-            {tech}
-          </span>
-        ))}
+        <div className="project-image-overlay">
+          <span>PROJECT PREVIEW</span>
+        </div>
       </div>
 
-      <span className={`status-badge ${statusClass}`}>
-        {status}
-      </span>
+      <div className="project-info">
 
-      {github && (
-        <a href={github} target="_blank" rel="noreferrer">
-          View GitHub Profile
-        </a>
-      )}
-    </div>
+        <div className="project-title-row">
+          <h3>{name}</h3>
+
+          <span
+            className={`project-status ${
+              status === "Completed"
+                ? "completed"
+                : "in-progress"
+            }`}
+          >
+            {status}
+          </span>
+        </div>
+
+        <p className="project-description">
+          {description}
+        </p>
+
+        <div className="project-tech-list">
+          {technology.map((tech) => (
+            <span className="project-tech" key={tech}>
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {github && (
+          <a
+            href={github}
+            className="project-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Code size={17} />
+            View Source Code
+            <ExternalLink size={15} />
+          </a>
+        )}
+
+      </div>
+
+    </article>
   );
 }
 
