@@ -1,38 +1,60 @@
 
+import profileImage from '../assets/profile.jpg';
+
 function Hero() {
   return (
-    <section className="hero">
+    <section id="home" className="hero-section">
 
-      <div className="hero-content">
+      <div className="hero-container">
 
-        <p className="hero-greeting">
-          HELLO, I'M
-        </p>
+        {/* Left Side */}
+        <div className="hero-content">
 
-        <h1>
-          Aung Phyo Hein
-        </h1>
+          <p className="hero-greeting">
+            HELLO, I'M
+          </p>
 
-        <h2>
-          Full-Stack Developer
-          <span> & </span>
-          Cybersecurity Enthusiast
-        </h2>
+          <h1>
+            Aung Phyo Hein
+          </h1>
 
-        <p className="hero-description">
-          Computer Science Student passionate about
-          building modern applications and exploring
-          cybersecurity.
-        </p>
+          <h2>
+            Full-Stack Developer
+            <span> & </span>
+            Cybersecurity Enthusiast
+          </h2>
 
-        <div className="hero-buttons">
-          <a href="#projects" className="btn-primary">
-            View My Projects
-          </a>
+          <p className="hero-description">
+            Computer Science student passionate about
+            building modern applications, developing
+            mobile solutions, and exploring cybersecurity.
+          </p>
 
-          <a href="#contact" className="btn-secondary">
-            Contact Me
-          </a>
+          <div className="hero-buttons">
+
+            <a href="#projects" className="btn-primary">
+              View My Projects
+            </a>
+
+            <a href="#" className="btn-secondary">
+              Download CV
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* Right Side */}
+        <div className="hero-image-wrapper">
+
+          <div className="hero-image-glow"></div>
+
+          <img
+            src={profileImage}
+            alt="Aung Phyo Hein - Profile"
+            className="hero-image"
+          />
+
         </div>
 
       </div>
